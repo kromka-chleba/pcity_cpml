@@ -32,14 +32,19 @@
                 :@@@@@@@++;;;+#@@@@@@+`
                       .;'+++++;.
 --]]
-local modules = (...) and (...):gsub('%.init$', '') .. ".modules." or ""
 
-local cpml = {
+-- Global CPML object
+cpml = {
 	_LICENSE = "CPML is distributed under the terms of the MIT license. See LICENSE.md.",
 	_URL = "https://github.com/excessive/cpml",
 	_VERSION = "1.2.9",
-	_DESCRIPTION = "Cirno's Perfect Math Library: Just about everything you need for 3D games. Hopefully."
+	_DESCRIPTION = "Cirno's Perfect Math Library: Just about everything you need for 3D games. Hopefully.",
+    _mod_name = "pcity_cpml"
 }
+
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path   = mod_path .. "/modules"
 
 local files = {
 	"bvh",
@@ -59,7 +64,7 @@ local files = {
 }
 
 for _, file in ipairs(files) do
-	cpml[file] = require(modules .. file)
+	cpml[file] = dofile(modules_path .. "/" .. file .. ".lua")
 end
 
 return cpml

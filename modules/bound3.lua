@@ -1,8 +1,10 @@
 --- A 3-component axis-aligned bounding box.
 -- @module bound3
 
-local modules = (...):gsub('%.[^%.]+$', '') .. "."
-local vec3    = require(modules .. "vec3")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path = mod_path .. "/modules"
+local vec3    = dofile(modules_path .. "/vec3.lua")
 
 local bound3    = {}
 local bound3_mt = {}

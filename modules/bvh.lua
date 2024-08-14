@@ -3,9 +3,11 @@
 --- BVH Tree
 -- @module bvh
 
-local modules   = (...):gsub('%.[^%.]+$', '') .. "."
-local intersect = require(modules .. "intersect")
-local vec3      = require(modules .. "vec3")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path   = mod_path .. "/modules"
+local intersect = dofile(modules_path .. "/intersect.lua")
+local vec3      = dofile(modules_path .. "/vec3.lua")
 local EPSILON   = 1e-6
 local BVH       = {}
 local BVHNode   = {}

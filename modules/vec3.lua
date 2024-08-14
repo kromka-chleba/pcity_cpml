@@ -1,9 +1,11 @@
 --- A 3 component vector.
 -- @module vec3
 
-local modules = (...):gsub('%.[^%.]+$', '') .. "."
-local precond = require(modules .. "_private_precond")
-local private = require(modules .. "_private_utils")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path = mod_path .. "/modules"
+local precond = dofile(modules_path .. "/_private_precond.lua")
+local private = dofile(modules_path .. "/_private_utils.lua")
 local sqrt    = math.sqrt
 local cos     = math.cos
 local sin     = math.sin

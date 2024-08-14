@@ -1,11 +1,13 @@
 --- Various geometric intersections
 -- @module intersect
 
-local modules     = (...):gsub('%.[^%.]+$', '') .. "."
-local constants   = require(modules .. "constants")
-local mat4        = require(modules .. "mat4")
-local vec3        = require(modules .. "vec3")
-local utils       = require(modules .. "utils")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path     = mod_path .. "/modules"
+local constants   = dofile(modules_path .. "/constants.lua")
+local mat4        = dofile(modules_path .. "/mat4.lua")
+local vec3        = dofile(modules_path .. "/vec3.lua")
+local utils       = dofile(modules_path .. "/utils.lua")
 local DBL_EPSILON = constants.DBL_EPSILON
 local sqrt        = math.sqrt
 local abs         = math.abs

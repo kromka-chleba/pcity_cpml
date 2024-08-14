@@ -1,10 +1,12 @@
 --- Color utilities
 -- @module color
 
-local modules  = (...):gsub('%.[^%.]+$', '') .. "."
-local constants = require(modules .. "constants")
-local utils    = require(modules .. "utils")
-local precond  = require(modules .. "_private_precond")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path  = mod_path .. "/modules"
+local constants = dofile(modules_path .. "/constants.lua")
+local utils    = dofile(modules_path .. "/utils.lua")
+local precond  = dofile(modules_path .. "/_private_precond.lua")
 local color    = {}
 local color_mt = {}
 

@@ -1,11 +1,13 @@
 --- A quaternion and associated utilities.
 -- @module quat
 
-local modules       = (...):gsub('%.[^%.]+$', '') .. "."
-local constants     = require(modules .. "constants")
-local vec3          = require(modules .. "vec3")
-local precond       = require(modules .. "_private_precond")
-local private       = require(modules .. "_private_utils")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path       = mod_path .. "/modules"
+local constants     = dofile(modules_path .. "/constants.lua")
+local vec3          = dofile(modules_path .. "/vec3.lua")
+local precond       = dofile(modules_path .. "/_private_precond.lua")
+local private       = dofile(modules_path .. "/_private_utils.lua")
 local DOT_THRESHOLD = constants.DOT_THRESHOLD
 local DBL_EPSILON   = constants.DBL_EPSILON
 local acos          = math.acos

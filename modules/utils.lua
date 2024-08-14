@@ -1,10 +1,12 @@
 --- Various utility functions
 -- @module utils
 
-local modules = (...): gsub('%.[^%.]+$', '') .. "."
-local vec2    = require(modules .. "vec2")
-local vec3    = require(modules .. "vec3")
-local private = require(modules .. "_private_utils")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path = mod_path .. "/modules"
+local vec2    = dofile(modules_path .. "/vec2.lua")
+local vec3    = dofile(modules_path .. "/vec3.lua")
+local private = dofile(modules_path .. "/_private_utils.lua")
 local abs     = math.abs
 local ceil    = math.ceil
 local floor   = math.floor

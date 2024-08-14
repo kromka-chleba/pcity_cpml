@@ -42,7 +42,7 @@ if not has_ffi then
 end
 
 -- Modules --
-local bit = require("bit")
+local bit = bit
 
 -- Imports --
 local band   = bit.band

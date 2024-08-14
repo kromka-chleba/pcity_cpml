@@ -1,13 +1,16 @@
 --- double 4x4, 1-based, column major matrices
 -- @module mat4
-local modules   = (...):gsub('%.[^%.]+$', '') .. "."
-local constants = require(modules .. "constants")
-local vec2      = require(modules .. "vec2")
-local vec3      = require(modules .. "vec3")
-local quat      = require(modules .. "quat")
-local utils     = require(modules .. "utils")
-local precond   = require(modules .. "_private_precond")
-local private   = require(modules .. "_private_utils")
+
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path   = mod_path .. "/modules"
+local constants = dofile(modules_path .. "/constants.lua")
+local vec2      = dofile(modules_path .. "/vec2.lua")
+local vec3      = dofile(modules_path .. "/vec3.lua")
+local quat      = dofile(modules_path .. "/quat.lua")
+local utils     = dofile(modules_path .. "/utils.lua")
+local precond   = dofile(modules_path .. "/_private_precond.lua")
+local private   = dofile(modules_path .. "/_private_utils.lua")
 local sqrt      = math.sqrt
 local cos       = math.cos
 local sin       = math.sin

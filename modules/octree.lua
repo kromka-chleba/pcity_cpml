@@ -6,11 +6,13 @@
 --- Octree
 -- @module octree
 
-local modules = (...):gsub('%.[^%.]+$', '') .. "."
-local intersect  = require(modules .. "intersect")
-local mat4       = require(modules .. "mat4")
-local utils      = require(modules .. "utils")
-local vec3       = require(modules .. "vec3")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path = mod_path .. "/modules"
+local intersect  = dofile(modules_path .. "/intersect.lua")
+local mat4       = dofile(modules_path .. "/mat4.lua")
+local utils      = dofile(modules_path .. "/utils.lua")
+local vec3       = dofile(modules_path .. "/vec3.lua")
 local Octree     = {}
 local OctreeNode = {}
 local Node

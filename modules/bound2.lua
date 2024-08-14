@@ -1,8 +1,10 @@
 --- A 2 component bounding box.
 -- @module bound2
 
-local modules = (...):gsub('%.[^%.]+$', '') .. "."
-local vec2    = require(modules .. "vec2")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path = mod_path .. "/modules"
+local vec2    = dofile(modules_path .. "/vec2.lua")
 
 local bound2    = {}
 local bound2_mt = {}

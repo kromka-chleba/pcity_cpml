@@ -1,8 +1,10 @@
 --- Mesh utilities
 -- @module mesh
 
-local modules = (...):gsub('%.[^%.]+$', '') .. "."
-local vec3    = require(modules .. "vec3")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path = mod_path .. "/modules"
+local vec3    = dofile(modules_path .. "/vec3.lua")
 local mesh    = {}
 
 -- vertices is an arbitrary list of vec3s

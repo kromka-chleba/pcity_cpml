@@ -1,10 +1,12 @@
 --- A 2 component vector.
 -- @module vec2
 
-local modules = (...):gsub('%.[^%.]+$', '') .. "."
-local vec3    = require(modules .. "vec3")
-local precond = require(modules .. "_private_precond")
-local private = require(modules .. "_private_utils")
+local cpml = cpml
+local mod_path = minetest.get_modpath(cpml._mod_name)
+local modules_path = mod_path .. "/modules"
+local vec3    = dofile(modules_path .. "/vec3.lua")
+local precond = dofile(modules_path .. "/_private_precond.lua")
+local private = dofile(modules_path .. "/_private_utils.lua")
 local acos    = math.acos
 local atan2   = math.atan2 or math.atan
 local sqrt    = math.sqrt
