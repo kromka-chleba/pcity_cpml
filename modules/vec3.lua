@@ -9,8 +9,9 @@ local private = dofile(modules_path .. "/_private_utils.lua")
 local sqrt    = math.sqrt
 local cos     = math.cos
 local sin     = math.sin
+local vector = vector -- minetest vectors
 local vec3    = {}
-local vec3_mt = {}
+local vec3_mt = {} -- metatable
 
 -- Private constructor.
 local function new(x, y, z)
@@ -19,6 +20,26 @@ local function new(x, y, z)
 		y = y or 0,
 		z = z or 0
 	}, vec3_mt)
+end
+
+-- Converts a minetest vector to a CPML vec3
+function vector.to_cpml(...)
+    local vectors = {...}
+    local returned = {}
+    for _, v in ipairs(vectors) do
+        table.insert(returned, new(v.x, v.y, v.z))
+    end
+    return unpack(returned)
+end
+
+-- Converts a CPML vec3 to a minetest vector
+function vec3.to_minetest(...)
+    local vectors = {...}
+    local returned = {}
+    for _, v in ipairs(vectors) do
+        table.insert(returned, vector.new(v.x, v.y, v.z))
+    end
+    return unpack(returned)
 end
 
 -- Do the check to see if JIT is enabled. If so use the optimized FFI structs.

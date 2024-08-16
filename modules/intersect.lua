@@ -15,6 +15,17 @@ local min         = math.min
 local max         = math.max
 local intersect   = {}
 
+--[[
+    For poor people that are not so much into 3D stuff like myself:
+    https://gdbooks.gitbooks.io/3dcollisions/content/Chapter1/aabb.html
+    AABB - Axis Aligned Bounding Box, so basically a cuboid area
+    that has all its segments aligned (either parallel or perpendicular)
+    to the axes
+    https://gdbooks.gitbooks.io/3dcollisions/content/Chapter7/obb.html
+    OBB - Oriented Bounding Box is a cuboid area but rotated relative to the axes
+--]]
+
+-- Checks if a point is inside the triangle
 -- https://blogs.msdn.microsoft.com/rezanour/2011/08/07/barycentric-coordinates-and-point-in-triangle-tests/
 -- point       is a vec3
 -- triangle[1] is a vec3
@@ -46,6 +57,9 @@ function intersect.point_triangle(point, triangle)
 	return r + t <= 1
 end
 
+
+-- Checks if a point is in a cuboid area
+-- formed by points aabb.min and aabb.max
 -- point    is a vec3
 -- aabb.min is a vec3
 -- aabb.max is a vec3
@@ -59,6 +73,7 @@ function intersect.point_aabb(point, aabb)
 		aabb.max.z >= point.z
 end
 
+-- Checks if a point is inside a frustum
 -- point          is a vec3
 -- frustum.left   is a plane { a, b, c, d }
 -- frustum.right  is a plane { a, b, c, d }
@@ -93,6 +108,8 @@ function intersect.point_frustum(point, frustum)
 	return true
 end
 
+-- Checks if a ray intersects a triangle
+-- return position of intersection and distance from ray origin
 -- http://www.lighthouse3d.com/tutorials/maths/ray-triangle-intersection/
 -- ray.position  is a vec3
 -- ray.direction is a vec3
@@ -146,6 +163,8 @@ function intersect.ray_triangle(ray, triangle, backface_cull)
 	return false
 end
 
+-- Checks if a ray intersects a sphere
+-- Return collision point and distance from ray origin
 -- https://gamedev.stackexchange.com/questions/96459/fast-ray-sphere-collision-code
 -- ray.position    is a vec3
 -- ray.direction   is a vec3
@@ -177,6 +196,9 @@ function intersect.ray_sphere(ray, sphere)
 	return ray.position + ray.direction * t, t
 end
 
+-- Checks if a ray intersects a cuboid area
+-- formed by points aabb.min and aabb.max
+-- Return collision point and distance from ray origin
 -- http://gamedev.stackexchange.com/a/18459
 -- ray.position  is a vec3
 -- ray.direction is a vec3
@@ -214,6 +236,8 @@ function intersect.ray_aabb(ray, aabb)
 	return ray.position + ray.direction * tmin, tmin
 end
 
+-- Checks if a ray intersects a plane
+-- Return collision point and distance from ray origin
 -- http://stackoverflow.com/a/23976134/1190664
 -- ray.position   is a vec3
 -- ray.direction  is a vec3
@@ -239,6 +263,10 @@ function intersect.ray_plane(ray, plane)
 	return ray.position + ray.direction * t, t
 end
 
+-- Checks if a ray intersects a capsule
+-- Returns the point where the ray collides
+-- for those who don't know what a capsule is:
+-- https://en.wikipedia.org/wiki/Capsule_(geometry)
 function intersect.ray_capsule(ray, capsule)
 	local dist2, p1, p2 = intersect.closest_point_segment_segment(
 		ray.position,
@@ -253,6 +281,9 @@ function intersect.ray_capsule(ray, capsule)
 	return false
 end
 
+-- Checks if two lines intersect within the tolerance defined by 'e'
+-- Returns positions of intersection on each line and the distance between
+-- the two lines (that can be non-zero if 'e' is not nil)
 -- https://web.archive.org/web/20120414063459/http://local.wasp.uwa.edu.au/~pbourke//geometry/lineline3d/
 -- a[1] is a vec3
 -- a[2] is a vec3
@@ -300,6 +331,9 @@ function intersect.line_line(a, b, e)
 	return { out1, out2 }, dist
 end
 
+-- Checks if two segmetns intersect within the tolerance defined by 'e'
+-- Returns positions of intersection on each segment and the distance between
+-- the two lines (that can be non-zero if 'e' is not nil)
 -- a[1] is a vec3
 -- a[2] is a vec3
 -- b[1] is a vec3
@@ -344,6 +378,7 @@ function intersect.segment_segment(a, b, e)
 	return false
 end
 
+-- Checks if two cuboid areas intersect
 -- a.min is a vec3
 -- a.max is a vec3
 -- b.min is a vec3
@@ -358,6 +393,8 @@ function intersect.aabb_aabb(a, b)
 		a.max.z >= b.min.z
 end
 
+-- Not sure what this is, gotta find out
+-- and no, code is not good documentation
 -- aabb.position is a vec3
 -- aabb.extent   is a vec3 (half-size)
 -- obb.position  is a vec3
@@ -429,6 +466,7 @@ function intersect.aabb_obb(aabb, obb)
 		end
 	end
 end
+
 
 -- http://stackoverflow.com/a/4579069/1190664
 -- aabb.min        is a vec3

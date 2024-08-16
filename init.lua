@@ -42,7 +42,6 @@ cpml = {
     _mod_name = "pcity_cpml"
 }
 
-local cpml = cpml
 local mod_path = minetest.get_modpath(cpml._mod_name)
 local modules_path   = mod_path .. "/modules"
 
@@ -67,4 +66,73 @@ for _, file in ipairs(files) do
 	cpml[file] = dofile(modules_path .. "/" .. file .. ".lua")
 end
 
-return cpml
+-- Converts minetest vector arguments to CPML vec3. If the argument is a
+-- table with no metatable associated with it, this function will look
+-- inside and convert any minetest vectors to vec3 (it only supports
+-- one level of nesting).
+local function cirnoize_args(...)
+    local args = {}
+    local inputs = {...}
+    for _, input in pairs(inputs) do
+        if vector.check(input) then
+            input = input:to_cpml()
+        elseif type(input) == "table" and not getmetatable(input) then
+            for k, v in pairs(input) do
+                if vector.check(v) then
+                    input[k] = v:to_cpml()
+                end
+            end
+        end
+        table.insert(args, input)
+    end
+    return unpack(args)
+end
+
+-- Converts returned vec3 values to minetest vectors. If the
+-- returned value is a table with no metatable associated with it,
+-- this function will look inside and convert any vec3 to minetest
+-- vectors (it only supports one level of nesting).
+local function minetestize_returns(...)
+    local returns = {}
+    local inputs = {...}
+    for _, input in pairs(inputs) do
+        if cpml.vec3.is_vec3(input) then
+            input = input:to_minetest()
+        elseif type(input) == "table" and not getmetatable(input) then
+            for k, v in pairs(input) do
+                if cpml.vec3.is_vec3(v) then
+                    input[k] = v:to_minetest()
+                end
+            end
+        end
+        table.insert(returns, input)
+    end
+    return unpack(returns)
+end
+
+-- Creates a proxy function with automatic translation of vector types.
+local function proxy_function(func)
+    return function(...)
+        return minetestize_returns(func(cirnoize_args(...)))
+    end
+end
+
+-- A global proxy CPML object. Allows calling CPML functions with
+-- minetest vectors as arguments, will also automatically convert CPML
+-- vec3 returned values to minetest vectors.
+cpml_proxy = {}
+
+for module_name, mod in pairs(cpml) do
+    if type(mod) == "table" then
+        cpml_proxy[module_name] = {}
+        for k, v in pairs(mod) do
+            if type(v) == "function" then
+                cpml_proxy[module_name][k] = proxy_function(v)
+            else
+                cpml_proxy[module_name][k] = v
+            end
+        end
+    end
+end
+
+return cpml, cpml_proxy
