@@ -1,7 +1,7 @@
 --- A 2 component bounding box.
 -- @module bound2
 
-local cpml = cpml
+local cpml = pcity_cpml
 local mod_path = minetest.get_modpath(cpml._mod_name)
 local modules_path = mod_path .. "/modules"
 local vec2    = dofile(modules_path .. "/vec2.lua")

@@ -34,7 +34,7 @@
 --]]
 
 -- Global CPML object
-cpml = {
+pcity_cpml = {
 	_LICENSE = "CPML is distributed under the terms of the MIT license. See LICENSE.md.",
 	_URL = "https://github.com/excessive/cpml",
 	_VERSION = "1.2.9",
@@ -42,7 +42,7 @@ cpml = {
     _mod_name = "pcity_cpml"
 }
 
-local mod_path = minetest.get_modpath(cpml._mod_name)
+local mod_path = minetest.get_modpath(pcity_cpml._mod_name)
 local modules_path   = mod_path .. "/modules"
 
 local files = {
@@ -63,7 +63,7 @@ local files = {
 }
 
 for _, file in ipairs(files) do
-	cpml[file] = dofile(modules_path .. "/" .. file .. ".lua")
+	pcity_cpml[file] = dofile(modules_path .. "/" .. file .. ".lua")
 end
 
 -- Converts minetest vector arguments to CPML vec3. If the argument is a
@@ -96,11 +96,11 @@ local function minetestize_returns(...)
     local returns = {}
     local inputs = {...}
     for _, input in pairs(inputs) do
-        if cpml.vec3.is_vec3(input) then
+        if pcity_cpml.vec3.is_vec3(input) then
             input = input:to_minetest()
         elseif type(input) == "table" and not getmetatable(input) then
             for k, v in pairs(input) do
-                if cpml.vec3.is_vec3(v) then
+                if pcity_cpml.vec3.is_vec3(v) then
                     input[k] = v:to_minetest()
                 end
             end
@@ -120,19 +120,19 @@ end
 -- A global proxy CPML object. Allows calling CPML functions with
 -- minetest vectors as arguments, will also automatically convert CPML
 -- vec3 returned values to minetest vectors.
-cpml_proxy = {}
+pcity_cpml_proxy = {}
 
-for module_name, mod in pairs(cpml) do
+for module_name, mod in pairs(pcity_cpml) do
     if type(mod) == "table" then
-        cpml_proxy[module_name] = {}
+        pcity_cpml_proxy[module_name] = {}
         for k, v in pairs(mod) do
             if type(v) == "function" then
-                cpml_proxy[module_name][k] = proxy_function(v)
+                pcity_cpml_proxy[module_name][k] = proxy_function(v)
             else
-                cpml_proxy[module_name][k] = v
+                pcity_cpml_proxy[module_name][k] = v
             end
         end
     end
 end
 
-return cpml, cpml_proxy
+return pcity_cpml, pcity_cpml_proxy

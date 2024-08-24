@@ -1,7 +1,7 @@
 --- double 4x4, 1-based, column major matrices
 -- @module mat4
 
-local cpml = cpml
+local cpml = pcity_cpml
 local mod_path = minetest.get_modpath(cpml._mod_name)
 local modules_path   = mod_path .. "/modules"
 local constants = dofile(modules_path .. "/constants.lua")

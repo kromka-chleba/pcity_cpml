@@ -1,7 +1,7 @@
 --- Color utilities
 -- @module color
 
-local cpml = cpml
+local cpml = pcity_cpml
 local mod_path = minetest.get_modpath(cpml._mod_name)
 local modules_path  = mod_path .. "/modules"
 local constants = dofile(modules_path .. "/constants.lua")
